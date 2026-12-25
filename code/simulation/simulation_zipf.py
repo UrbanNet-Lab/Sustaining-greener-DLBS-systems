@@ -1,4 +1,5 @@
 #仿真，利用间隔时间和次数（前10名）,车真动
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -12,6 +13,10 @@ lspath = r'../DATA/lishui-statistic.csv'
 jhpath = r'../DATA/jinhua-statistic.csv'
 nbpath = r'../DATA/ningbo-statistic.csv'
 path = nbpath
+city = Path(path).stem.split('-')[0]
+output = Path(city) / 'simulation4.csv'
+if output.exists():
+    raise FileExistsError(output)
 data = pd.read_csv(path)
 rows = data.index
 LSDR = 0.0015
@@ -103,7 +108,8 @@ data_haha=data[['BikeID','StartTime','EndTime',
                'bikeid_com_t3','bikeid_com_t4','bikeid_com_t5','bikeid_com_t6',
                'bikeid_com_t7','bikeid_com_t8','bikeid_com_t9','bikeid_com_t10']]
 #data_haha.to_csv('C:/python/Nanjing2/nj888.csv',index=False)
-data_haha.to_csv('jinhua/simulation4.csv',index=False)
+output.parent.mkdir(parents=True, exist_ok=True)
+data_haha.to_csv(output, mode='x', index=False)
 
 
 

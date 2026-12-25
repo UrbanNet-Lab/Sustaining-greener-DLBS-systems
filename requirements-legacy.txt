@@ -1,0 +1,11 @@
+# Imports used by the historical notebooks and scripts. Not a locked environment.
+-r requirements.txt
+scipy
+matplotlib
+requests
+geopandas
+transbigdata
+seaborn
+scikit-learn
+bidict
+autopep8

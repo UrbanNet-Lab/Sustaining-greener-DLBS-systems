@@ -1,0 +1,4 @@
+# Choice runner and tests. Tested with CPython 3.11 on Windows.
+numpy>=1.24,<3
+pandas>=2.0,<3
+rtree>=1.2,<2

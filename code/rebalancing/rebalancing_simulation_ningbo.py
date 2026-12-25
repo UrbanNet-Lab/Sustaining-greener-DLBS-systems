@@ -1665,7 +1665,7 @@ axes[1].set_ylabel('CV', fontsize=14, family='Arial')
 
 x = list(result.keys())
 x.sort()
-y = [result[_x] / len(bike_list22.values()) for _x in x
+y = [result[_x] / len(bike_list22.values()) for _x in x]
 
 
 # In[77]:
