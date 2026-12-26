@@ -1,9 +1,8 @@
 # 比较数据的指标
-import matplotlib.pyplot as plt
+import argparse
 import numpy as np
 import pandas as pd
 import random
-from scipy.optimize import curve_fit
 from rtree import index
 from math import radians, cos, sin, asin, sqrt
 import time
@@ -370,7 +369,13 @@ def log_pdf(x, y):
 # time1 = pd.to_datetime(data['StartTime'])
 # endx = data['EndLng']
 # endy = data['EndLat']
-data2 = pd.read_csv('simulation/jinhua/simulation5.csv')
+parser = argparse.ArgumentParser(description="Analyze end-location visitation ranks across ten runs.")
+parser.add_argument("--input", default="simulation/jinhua/simulation5.csv")
+parser.add_argument("--output", help="New CSV with rank and visit share")
+parser.add_argument("--average-runs", action="store_true",
+                    help="Average all ten runs, counting missing ranks as zero. Default preserves the original calculation.")
+args = parser.parse_args()
+data2 = pd.read_csv(args.input)
 endx = data2['EndLng']
 endy = data2['EndLat']
 
@@ -425,8 +430,8 @@ for kk in range(1, 11, 1):
     for i, j in zip(rank_x, rank_y):
         if i not in dict_all6.keys():
             dict_all6[i] = [j]
-    #        else:
-    #            dict_all6[i].append(j)
+        elif args.average_runs:
+            dict_all6[i].append(j)
     # for i, j in zip(ith_x, ith_y):
     #     if i not in dict_all7.keys():
     #         dict_all7[i] = [j]
@@ -485,7 +490,10 @@ all6_x, all6 = (list(t) for t in zip(*sorted(zip(all6_x, all6))))
 # print(all7_x)
 # print(all7)
 
-print(all6_x, all6)
+if args.output:
+    pd.DataFrame({"rank": all6_x, "visit_share": all6}).to_csv(args.output, index=False, mode="x")
+else:
+    print(all6_x, all6)
 # no=7
 # ax1.scatter(all1_x,all1)
 # print(all1_x)
